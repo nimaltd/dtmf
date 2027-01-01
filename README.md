@@ -121,7 +121,7 @@ Run the same command again. Every file is replaced, and your settings in `dtmf_c
 By default you get the newest code on `main`. To hold a project on one version, add `--ref` with a commit:
 
 ```bash
-libnima nimaltd/dtmf --ref main
+libnima nimaltd/dtmf --ref 32874da
 ```
 
 ### Or copy the files in by hand
