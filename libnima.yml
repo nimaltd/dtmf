@@ -1,0 +1,65 @@
+# Read by libNIMA. See https://github.com/nimaltd/libNIMA
+#
+# The version is written here only. libNIMA makes src/dtmf_version.h from it
+# on every install. The copy in the repository is for those who use the code
+# without libNIMA, and --lint says when the two differ.
+
+name: dtmf
+version: 2.0.0
+version_header: src/dtmf_version.h
+description: Send and read the DTMF tones of a telephone keypad on the STM32 HAL, by PWM and the ADC
+repository: https://github.com/nimaltd/dtmf
+license: Apache-2.0
+
+# The projects it is installed into: STM32, made by CubeMX.
+platform: stm32
+
+# What this library is.
+# kind:     driver, middleware, rtos, protocol, filesystem, utility, bsp
+# category: sensor, storage, display, communication, wireless, rtos, timing,
+#           power, input, math, system
+kind: middleware
+category: communication
+
+# Capabilities this library gives other libraries. An RTOS would say [rtos].
+provides: []
+
+# What the project has to offer before this library works.
+requires:
+  libnima: 1.5.0       # the oldest libNIMA that reads this file
+  libraries:
+    - nimaltd/osal >= 1.1.0   # the waits, bare metal or RTOS
+  peripherals:
+    - type: tim
+      count: 1
+      note: for sending, and another one for listening with the ADC
+    - type: dma
+      count: 1
+      note: one channel in circular mode for the PWM, and another one for the ADC
+
+stm32:
+  requires:
+    hal: true                 # HAL TIM and DMA, the ADC for listening, and the tick
+    cmsis: false
+    rtos: optional            # none, or FreeRTOS or ThreadX, set in osal_config.h
+    hal_modules: [tim, dma]   # must be enabled in stm32xxxx_hal_conf.h
+    c_standard: c11
+
+# Every file keeps the path it has here, so src/ lands in the user's project
+# just as it sits.
+
+headers:
+  - src/dtmf.h
+  - src/dtmf_config.h         # replaced on install, its USER CODE section kept
+  - src/dtmf_priv.h
+sources:
+  - src/dtmf.c
+  - src/dtmf_send.c
+  - src/dtmf_receive.c
+
+# Copied as they are, alongside the code.
+extras:
+  - LICENSE.md
+  - NOTICE
+  - README.md
+  - CHANGELOG.md
